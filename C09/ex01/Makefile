@@ -1,0 +1,25 @@
+NAME = libft.a
+CFLAGS = -Wall -Wextra -Werror
+CC = cc
+AR = ar rcs
+
+SRCS = srcs/ft_putchar.c srcs/ft_swap.c srcs/ft_putstr.c srcs/ft_strlen.c srcs/ft_strcmp.c
+OBJECTS = srcs/ft_putchar.o srcs/ft_swap.o srcs/ft_putstr.o srcs/ft_strlen.o srcs/ft_strcmp.o
+
+${NAME}: ${OBJECTS}
+	${AR} ${NAME} ${OBJECTS}
+
+%.o: %.c
+	${CC} ${CFLAGS} -c -I includes $< -o $@ 
+
+all: ${NAME}
+
+clean:
+	rm -f ${OBJECTS}
+
+fclean: clean
+	rm -f ${NAME}
+
+re: fclean all
+
+.PHONY: all clean fclean re
